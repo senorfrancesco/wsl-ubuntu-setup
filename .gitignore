@@ -1,0 +1,174 @@
+# WSL Dotfiles Backup - .gitignore
+
+# ====================
+# Конфигурационные файлы с приватными данными
+# ====================
+
+# SSH ключи и конфигурация
+configs*/ssh/
+configs*/git/.gitconfig
+configs*/git/.gitconfig.local
+
+# GPG ключи
+configs*/.gnupg/
+*.gpg
+*.asc
+
+# ====================
+# Overleaf приватные данные
+# ====================
+
+# SSL сертификаты (НЕ коммитим реальные сертификаты!)
+configs*/overleaf/certs/
+configs*/overleaf/*.crt
+configs*/overleaf/*.key
+configs*/overleaf/*.pem
+
+# Docker secrets
+configs*/overleaf/docker-compose.override.yml
+configs*/overleaf/.env
+
+# ====================
+# Windows приватные данные
+# ====================
+
+# Tailscale сертификаты
+tailscale-certs/
+*.tail*.ts.net.crt
+*.tail*.ts.net.key
+
+# Windows credentials
+configs*/windows/*credentials*
+configs*/windows/*password*
+
+# ====================
+# Neovim кэш и runtime данные
+# ====================
+
+# Кэш плагинов
+configs*/editors/nvim-soft/
+configs*/editors/nvim/.git/
+configs*/editors/nvim/plugin/packer_compiled.lua
+
+# Neovim runtime (слишком большие)
+**/nvim-soft/share/
+**/nvim-soft/lib/
+
+# ====================
+# Системные и временные файлы
+# ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Временные файлы
+*.tmp
+*.temp
+*.swp
+*.swo
+*.log
+*.bak
+*.old
+
+# ====================
+# Большие бинарные файлы
+# ====================
+
+# Компилированные файлы
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.a
+
+# Архивы (если случайно попали в бэкап)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ====================
+# Специфичные для проекта
+# ====================
+
+# Node modules (если случайно попали)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+dist/
+build/
+
+# Go
+go.sum
+vendor/
+
+# Rust
+Cargo.lock
+target/
+
+# ====================
+# IDE и редакторы
+# ====================
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+Session.vim
+
+# ====================
+# Бэкапы
+# ====================
+
+# Старые timestamped бэкапы (оставляем только последний)
+# Раскомментируйте если хотите игнорировать старые бэкапы:
+# configs_202[0-9][0-1][0-9][0-3][0-9]_[0-2][0-9][0-5][0-9][0-5][0-9]/
+
+# ====================
+# Разрешенные исключения
+# ====================
+
+# Разрешаем шаблоны и примеры конфигов
+!configs*/overleaf/overleaf.rc.example
+!configs*/overleaf/nginx.conf.example
+!configs*/windows/wsl-bridge-template.ps1
+
+# Разрешаем README файлы
+!**/README.md
+!**/README.txt
+
+# Разрешаем документацию
+!docs/**

@@ -1,0 +1,6 @@
+Language Versions and Paths
+===========================
+
+Python: Python 3.12.3
+Path: /usr/bin/python3
+
